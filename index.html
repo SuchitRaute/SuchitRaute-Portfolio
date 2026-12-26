@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Suchit Raute — third-year Computer Science & Business Systems student, aspiring AI/ML engineer and software builder. Explore selected work, technical skills and career journey.">
+<meta name="theme-color" content="#10191f"><title>Suchit Raute — AI & Software Engineering</title>
+<link rel="stylesheet" href="styles.css"><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="nav">
+  <div class="progress" id="progress"></div>
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="Suchit Raute, home"><span class="brand-icon"><span>S</span><span>R</span></span><span>SUCHIT<span class="brand-last"> RAUTE</span></span></a>
+    <nav id="navlinks" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></nav>
+    <div class="nav-actions"><button class="icon-btn cmd-trigger" title="Quick navigation (Ctrl + K)" aria-label="Quick navigation">⌘ K</button><button class="icon-btn" id="theme" aria-label="Switch to light theme" title="Switch appearance"><span id="themeIcon">☼</span></button><button class="icon-btn menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><a class="nav-cta" href="https://github.com/SuchitRaute" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</header>
+<main id="home">
+  <section class="hero shell">
+    <div class="hero-copy">
+      <div class="avail"><span class="status"></span> <span>CSBS student · Pune, India</span></div>
+      <h1><span class="first">Suchit</span><span class="last">Raute<span class="dot">.</span></span></h1>
+      <div class="role-line"><span class="role-mark"></span><span id="role">Aspiring AI/ML Engineer</span><span class="caret" aria-hidden="true"></span></div>
+      <p class="hero-desc">I’m building at the intersection of <strong>intelligent systems</strong>, immersive experiences, and practical software. I turn real problems into projects you can explore.</p>
+      <div class="hero-actions"><a class="primary" href="#work">Explore my work</a><button class="secondary" id="quickview">Recruiter snapshot</button></div>
+      <div class="hero-meta"><span>Available for internships & entry-level opportunities</span></div>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+      <div class="visual-top"><span><span class="tiny-dot"></span> INTERACTIVE NEURAL FIELD</span><span>DRAG TO ROTATE</span></div>
+      <div class="hero-photo"><img src="suchit-raute.webp" alt="Suchit Raute outdoors near a river" width="190" height="230"></div><canvas id="neural" tabindex="0" aria-label="Interactive neural network illustration. Drag, or use arrow keys to rotate."></canvas>
+      <div class="visual-bottom"><span>LOGIC <b>+</b> LEARNING <b>+</b> ENGINEERING</span><button class="small-button" id="heroPause" aria-pressed="false">Pause motion</button></div>
+    </div>
+  </section>
+  <section class="proof shell" aria-label="Quick facts">
+    <div><span class="proof-value">3rd <i>year</i></span><span>Computer Science & Business Systems</span></div>
+    <div><span class="proof-value">07</span><span>Domains in PickMyView’s prototype</span></div>
+    <div><span class="proof-value">SIH <i>2026</i></span><span>TraceMail AI · Email threat detection</span></div>
+    <div><span class="proof-value">04</span><span>Core programming languages</span></div>
+  </section>
+  <div class="ticker" aria-label="Core technical interests"><div class="ticker-track"><span>PYTHON</span><b>✳</b><span>C++</span><b>✳</b><span>JAVA</span><b>✳</b><span>SQL</span><b>✳</b><span>AI / ML</span><b>✳</b><span>DATA STRUCTURES</span><b>✳</b><span>IMMERSIVE WEB</span><b>✳</b><span>CYBERSECURITY</span><b>✳</b><span>PYTHON</span><b>✳</b><span>C++</span><b>✳</b><span>JAVA</span><b>✳</b><span>SQL</span><b>✳</b><span>AI / ML</span><b>✳</b><span>DATA STRUCTURES</span><b>✳</b><span>IMMERSIVE WEB</span><b>✳</b><span>CYBERSECURITY</span><b>✳</b></div></div>
+
+  <section id="work" class="section shell">
+    <div class="section-header reveal"><div><div class="kicker">SELECTED WORK</div><h2>Built to be<br><em>more than a demo.</em></h2></div><p>Projects where I explore real problems, system design, intelligent decision-making, and the quality of the user experience.</p></div>
+    <div class="filterbar reveal" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All projects <span>4</span></button><button class="filter" data-filter="ai" aria-pressed="false">AI / ML</button><button class="filter" data-filter="software" aria-pressed="false">Software</button><button class="filter" data-filter="industry" aria-pressed="false">Industry</button></div>
+    <div class="project-list" id="projects">
+      <article class="project featured reveal" data-cat="ai software">
+        <div class="project-visual stadium" aria-label="Concept illustration of an immersive cricket stadium seat view"><div class="stadium-image"></div><div class="visual-overlay"><span class="visual-chip">PickMyView / Concept view</span><div class="stadium-info"><div class="seat-title">Your seat.<br>Your perspective.</div><div class="seat-pills"><span>Immersive preview</span><span>Seat comparison</span></div></div></div></div>
+        <div class="project-copy"><div class="project-meta"><span class="project-kind">FLAGSHIP · SOLO PROJECT</span><span class="project-state"><span class="status"></span> In development</span></div><h3>PickMyView</h3><p>An immersive discovery and seat-view platform that aims to let users experience a seat before booking — across cricket, movies, entertainment and travel.</p><div class="tags"><span>Next.js</span><span>TypeScript</span><span>Interactive 3D</span><span>AI recommendations</span></div><div class="project-actions"><button class="details-btn" aria-expanded="false" aria-controls="detail-pmv">Case study <span>+</span></button><a href="https://github.com/SuchitRaute/Pick_My_View" target="_blank" rel="noopener" class="text-link">Source on GitHub</a></div>
+        <div class="detail" id="detail-pmv" hidden><dl><dt>Problem</dt><dd>Seat maps rarely show what a visitor will actually see.</dd><dt>Approach</dt><dd>Interactive first-person views, matched-lens seat comparisons, preference-based recommendations and simulated provider handoff.</dd><dt>Engineering focus</dt><dd>Photorealistic fidelity, smooth rendering, responsive controls, accessibility and gated verification across seven domains.</dd><dt>Current status</dt><dd>Interactive prototypes established; photorealistic rendering improvements are ongoing.</dd></dl></div>
+        </div>
+      </article>
+      <article class="project reveal" data-cat="ai software">
+        <div class="project-visual trace"><div class="mock-label">TRACE MAIL / ILLUSTRATIVE INTERFACE</div><div class="trace-mock"><div class="mock-head"><span class="mail-icon">✉</span><div><b>TraceMail AI</b><small>Message evidence</small></div><span class="flag">REVIEW</span></div><div class="mock-mail"><span>FROM</span><b>billing@example.test</b><span>SUBJECT</span><b>Urgent account verification</b></div><div class="evidence"><span>!</span><div><b>Suspicious sender pattern</b><small>Sender identity needs verification</small></div></div><div class="evidence"><span>!</span><div><b>Urgency language</b><small>Review before acting</small></div></div><div class="mock-footer">Inspectable evidence, not just a verdict</div></div></div>
+        <div class="project-copy"><div class="project-meta"><span class="project-kind">SMART INDIA HACKATHON 2026</span><span class="project-state">AI security</span></div><h3>TraceMail AI</h3><p>Email threat detection project that reads raw emails, identifies suspicious patterns and presents the evidence behind its findings.</p><div class="tags"><span>AI</span><span>Cybersecurity</span><span>Email analysis</span><span>Explainability</span></div><div class="project-actions"><button class="details-btn" aria-expanded="false" aria-controls="detail-trace">Case study <span>+</span></button></div><div class="detail" id="detail-trace" hidden><dl><dt>Context</dt><dd>SIH 2026 · Problem statement SIH26106.</dd><dt>Goal</dt><dd>Help users understand why an email might be dangerous, rather than relying on an unexplained classification.</dd><dt>Core idea</dt><dd>Raw email input, attack-pattern detection and evidence-oriented results.</dd></dl></div></div>
+      </article>
+      <article class="project reveal" data-cat="software">
+        <div class="project-visual helpdesk"><div class="mock-label">HELPDESK / DEMONSTRATION DATA</div><div class="ticket-mock"><div class="mock-head"><span class="mail-icon">⌘</span><div><b>Support workspace</b><small>Ticket lifecycle</small></div></div><div class="ticket-board"><div><h4>Open <span>1</span></h4><div class="ticket"><small>IT-102</small><b>Network access</b><span>New request</span></div></div><div><h4>In progress <span>1</span></h4><div class="ticket progress-ticket"><small>IT-101</small><b>Login issue</b><span>Assigned</span></div></div><div><h4>Resolved <span>1</span></h4><div class="ticket done-ticket"><small>IT-100</small><b>Software setup</b><span>Closed</span></div></div></div></div></div>
+        <div class="project-copy"><div class="project-meta"><span class="project-kind">FULL-STACK SYSTEM</span><span class="project-state">Role-based</span></div><h3>IT Helpdesk & Ticket Management</h3><p>A Java web application to manage support requests between users, technicians and administrators, from submission through resolution.</p><div class="tags"><span>Java</span><span>JSP</span><span>Servlets</span><span>JDBC</span><span>Derby</span><span>GlassFish 7</span></div><div class="project-actions"><button class="details-btn" aria-expanded="false" aria-controls="detail-help">Case study <span>+</span></button></div><div class="detail" id="detail-help" hidden><dl><dt>Core features</dt><dd>Role-based access, ticket lifecycle, search, history and reporting.</dd><dt>What it demonstrates</dt><dd>Object-oriented design, relational databases, server-side Java and a structured business workflow.</dd></dl></div></div>
+      </article>
+      <article class="project industry-project reveal" data-cat="industry software">
+        <div class="project-visual industrial"><div class="mock-label">INDUSTRY PROJECT / IN DEVELOPMENT</div><div class="industry-grid"><span>OPERATIONS</span><div class="industry-track"><span></span><span></span><span></span><span></span><span></span></div><div class="industry-name">ABHANG<br>CRANE<br>LOGISTICS<span>.</span></div><div class="industry-foot">Industry-oriented software development</div></div></div>
+        <div class="project-copy"><div class="project-meta"><span class="project-kind">INDUSTRY PROJECT</span><span class="project-state"><span class="status"></span> Ongoing</span></div><h3>Abhang Crane Transport Logistics</h3><p>An ongoing logistics industry project for Abhang Crane Transport, bringing software engineering to real-world transport and crane operations.</p><div class="tags"><span>Industry project</span><span>Business systems</span><span>Software engineering</span></div><div class="project-actions"><button class="details-btn" aria-expanded="false" aria-controls="detail-industry">Project context <span>+</span></button></div><div class="detail" id="detail-industry" hidden><dl><dt>Current status</dt><dd>Work in progress. Technical scope and implementation details will be added as they are confirmed.</dd></dl></div></div>
+      </article>
+    </div>
+    <div class="more-work reveal"><span>Explore my repositories for source code and ongoing development.</span><a href="https://github.com/SuchitRaute?tab=repositories" target="_blank" rel="noopener" class="secondary">View GitHub repositories</a></div>
+  </section>
+
+  <section id="about" class="about section">
+    <div class="shell about-grid reveal">
+      <div class="about-art"><img src="suchit-raute.webp" alt="Suchit Raute standing beside a river with green hills behind him" loading="lazy" width="432" height="455"><div class="about-caption"><span>SUCHIT RAUTE</span><span>CSBS · PUNE</span></div></div>
+      <div class="about-copy"><div class="kicker">ABOUT ME</div><h2>Curious by nature.<br><em>Engineer by choice.</em></h2><p>I'm a third-year Computer Science & Business Systems student building toward a career in AI/ML engineering. I enjoy connecting algorithms and intelligent systems with software that solves practical problems.</p><p>Right now, I'm developing PickMyView, working on industry-oriented software and strengthening my foundations in DSA, databases, OOP, and machine learning.</p><div class="about-facts"><div><span>EDUCATION</span><strong>B.Tech / B.E. · CSBS</strong></div><div><span>FOCUS</span><strong>AI/ML & software engineering</strong></div><div><span>LOCATION</span><strong>Pune, Maharashtra</strong></div><div><span>INTERESTS</span><strong>AI, security, 3D & VR</strong></div></div></div>
+    </div>
+  </section>
+
+  <section id="skills" class="section shell">
+    <div class="section-header reveal"><div><div class="kicker">TECHNICAL TOOLBOX</div><h2>Skills in <em>motion.</em></h2></div><p>Explore the interactive skill constellation, or select a category for a focused view.</p></div>
+    <div class="skills-layout reveal">
+      <div class="skill-visual"><div class="visual-top"><span><span class="tiny-dot"></span> SKILL CONSTELLATION</span><span>DRAG · SPIN</span></div><canvas id="skillOrb" tabindex="0" aria-label="Rotating technical skill sphere. Use arrow keys or drag to rotate."></canvas><div class="skill-bottom"><button id="skillPause" class="small-button" aria-pressed="false">Pause motion</button><button class="small-button" id="resetOrb">Reset view</button></div></div>
+      <div class="skill-categories" id="skillCategories">
+        <button class="skill-category selected" data-skill="all" aria-pressed="true"><span class="category-dot all-dot"></span><span><strong>All skills</strong><small>Explore the complete toolbox</small></span><span>●</span></button>
+        <button class="skill-category" data-skill="languages" aria-pressed="false"><span class="category-dot lang-dot"></span><span><strong>Programming languages</strong><small>Python · C++ · Java · SQL</small></span><span>●</span></button>
+        <button class="skill-category" data-skill="fundamentals" aria-pressed="false"><span class="category-dot cs-dot"></span><span><strong>Computer science fundamentals</strong><small>DSA · OOP · DBMS · SQL</small></span><span>●</span></button>
+        <button class="skill-category" data-skill="engineering" aria-pressed="false"><span class="category-dot eng-dot"></span><span><strong>Software engineering</strong><small>Next.js · TypeScript · Java web · JDBC · Git</small></span><span>●</span></button>
+        <button class="skill-category" data-skill="learning" aria-pressed="false"><span class="category-dot ai-dot"></span><span><strong>AI & data — building proficiency</strong><small>Machine learning · data analysis · AI security</small></span><span>●</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" class="section shell journey">
+    <div class="section-header reveal"><div><div class="kicker">JOURNEY & EXPERIENCE</div><h2>Always <em>building.</em></h2></div><p>A snapshot of my academic path, project experience and next steps.</p></div>
+    <div class="journey-grid reveal">
+      <div class="journey-list">
+        <div class="journey-item"><div class="journey-point"></div><div><span class="journey-time">ACADEMIC FOUNDATION</span><h3>B.Tech / B.E. in CSBS</h3><p>Third-year student strengthening programming, problem solving, databases and business-focused computer science.</p></div></div>
+        <div class="journey-item"><div class="journey-point"></div><div><span class="journey-time">VIRTUAL INTERNSHIP</span><h3>AI for Sustainability</h3><p>Explored how artificial intelligence can support sustainability challenges and practical applications.</p></div></div>
+        <div class="journey-item"><div class="journey-point"></div><div><span class="journey-time">2026 · HACKATHON PROJECT</span><h3>Smart India Hackathon</h3><p>TraceMail AI project focused on threat detection and explaining suspicious email patterns.</p></div></div>
+        <div class="journey-item"><div class="journey-point"></div><div><span class="journey-time">CURRENTLY BUILDING</span><h3>PickMyView & industry software</h3><p>Building immersive software and working on Abhang Crane Transport Logistics while advancing my AI/ML learning.</p></div></div>
+        <div class="journey-item"><div class="journey-point future"></div><div><span class="journey-time">NEXT</span><h3>AI/ML engineering opportunities</h3><p>Seeking a role where I can contribute, learn from strong engineering teams and build useful intelligent systems.</p></div></div>
+      </div>
+      <aside class="focus-card"><div class="kicker">CURRENT FOCUS</div><h3>Learning.<br>Practicing.<br>Shipping<span>.</span></h3><div class="focus-row"><span aria-hidden="true">●</span><div><b>AI/ML fundamentals</b><small>Building the depth behind intelligent systems.</small></div></div><div class="focus-row"><span aria-hidden="true">●</span><div><b>DSA & interview prep</b><small>Consistent problem-solving practice in C++.</small></div></div><div class="focus-row"><span aria-hidden="true">●</span><div><b>Immersive product engineering</b><small>Improving realistic 3D, performance and usability.</small></div></div></aside>
+    </div>
+  </section>
+
+  <section id="contact" class="contact"><div class="shell contact-inner reveal"><div class="kicker">LET'S CONNECT</div><h2>Let's build something<br><em>that matters.</em></h2><p>Interested in AI/ML, software engineering internships, or collaborating on thoughtful technology? Explore my work and connect through GitHub.</p><div class="hero-actions"><a class="primary" href="https://github.com/SuchitRaute" target="_blank" rel="noopener">Connect on GitHub</a><button class="secondary" id="copyLink">Copy portfolio link</button></div><div class="contact-strip"><span>SUCHIT RAUTE</span><span>PUNE, INDIA</span><span>AI / ML · SOFTWARE ENGINEERING</span></div></div></section>
+</main>
+<footer><div class="shell footer-row"><span>© 2026 Suchit Raute</span><button class="text-link" id="motionToggle" aria-pressed="false">Reduce motion</button><a href="#home" class="text-link">Back to top</a></div></footer>
+<dialog id="snapshot"><div class="dialog-head"><div><div class="kicker">RECRUITER SNAPSHOT</div><h2>Suchit Raute<span>.</span></h2></div><button class="icon-btn close-dialog" aria-label="Close snapshot">×</button></div><p class="summary-intro">Third-year CSBS student · Aspiring AI/ML engineer · Pune, India</p><div class="summary-section"><h3>Technical foundations</h3><p>Python, C++, Java, SQL · Data structures and algorithms, OOP, databases · Java web development and TypeScript.</p></div><div class="summary-section"><h3>Selected projects</h3><ul><li><b>PickMyView:</b> Interactive 3D seat discovery and comparison across seven domains.</li><li><b>TraceMail AI:</b> Evidence-oriented email threat detection, SIH 2026.</li><li><b>IT Helpdesk:</b> Role-based Java ticket management system.</li><li><b>Abhang Crane Transport Logistics:</b> Ongoing industry project.</li></ul></div><div class="summary-section"><h3>Experience</h3><p>AI for Sustainability virtual internship · Smart India Hackathon project.</p></div><div class="dialog-actions"><a class="primary" href="https://github.com/SuchitRaute" target="_blank" rel="noopener">Visit GitHub</a><button class="secondary" id="printProfile">Print / save profile</button></div></dialog>
+<dialog id="command"><div class="dialog-head"><h2>Quick navigation</h2><button class="icon-btn close-dialog" aria-label="Close navigation">×</button></div><input id="commandSearch" type="search" placeholder="Search sections and actions…" aria-label="Search sections and actions"><div id="commandItems"><button data-target="work">Selected work <span>Projects</span></button><button data-target="about">About Suchit <span>Profile</span></button><button data-target="skills">Technical toolbox <span>Skills</span></button><button data-target="journey">Journey & experience <span>Experience</span></button><button data-target="contact">Contact <span>Connect</span></button><button data-action="snapshot">Recruiter snapshot <span>Quick view</span></button><button data-action="theme">Switch appearance <span>Theme</span></button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
