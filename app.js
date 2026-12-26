@@ -4,9 +4,9 @@ const $ = (q,root=document)=>root.querySelector(q), $$=(q,root=document)=>[...ro
 const html=document.documentElement;
 const prefMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let reduced=prefMotion.matches;
-try {if(localStorage.getItem('sr-motion')!==null)reduced=localStorage.getItem('sr-motion')==='true';html.dataset.theme=localStorage.getItem('sr-theme-v2')||'light'} catch {}
+try {if(localStorage.getItem('sr-motion')!==null)reduced=localStorage.getItem('sr-motion')==='true';html.dataset.theme=localStorage.getItem('sr-theme-v3')||'dark'} catch {}
 const themeBtn=$('#theme'),themeIcon=$('#themeIcon');
-function setTheme(theme){html.dataset.theme=theme;themeIcon.textContent=theme==='dark'?'☼':'☾';themeBtn.setAttribute('aria-label','Switch to '+(theme==='dark'?'light':'dark')+' theme');try{localStorage.setItem('sr-theme-v2',theme)}catch{};window.dispatchEvent(new CustomEvent('appearance'))}
+function setTheme(theme){html.dataset.theme=theme;themeIcon.textContent=theme==='dark'?'☼':'☾';themeBtn.setAttribute('aria-label','Switch to '+(theme==='dark'?'light':'dark')+' theme');try{localStorage.setItem('sr-theme-v3',theme)}catch{};window.dispatchEvent(new CustomEvent('appearance'))}
 setTheme(html.dataset.theme);
 themeBtn.addEventListener('click',()=>setTheme(html.dataset.theme==='dark'?'light':'dark'));
 let toastTimer;
@@ -47,7 +47,7 @@ function makeScene(canvas,draw,pauseButton,initial={rx:-.12,ry:.25}) {
  function schedule(){if(!frameId&&visible&&!document.hidden)frameId=requestAnimationFrame(tick)}
  function tick(t){frameId=0;const dt=last?Math.min(38,t-last):16;last=t;let animate=!paused&&!reduced&&!dragging;if(animate){ry+=dt*.00019;rx=Math.max(-.7,Math.min(.7,rx+Math.sin(t*.0005)*dt*.000013));dirty=true}if(dirty&&w&&h){ctx.clearRect(0,0,w,h);draw(ctx,w,h,rx,ry,t,animate);dirty=false}if(animate)schedule()}
  function invalidate(){dirty=true;schedule()}
- function stopMotion(){paused=!paused;pauseButton.textContent=paused?'Resume motion':'Pause motion';pauseButton.setAttribute('aria-pressed',String(paused));invalidate()}
+ function stopMotion(){paused=!paused;pauseButton.textContent=paused?'Resume rotation':'Pause rotation';pauseButton.setAttribute('aria-pressed',String(paused));invalidate()}
  pauseButton.addEventListener('click',stopMotion);
  canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;dragging=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});
  canvas.addEventListener('pointermove',e=>{if(!dragging)return;ry+=(e.clientX-px)*.009;rx+=(e.clientY-py)*.009;px=e.clientX;py=e.clientY;invalidate()});
@@ -99,3 +99,84 @@ $$('.cert-filter').forEach(btn=>btn.addEventListener('click',()=>{certFilter=btn
 $('#certPrevious').addEventListener('click',()=>stepCert(-1));$('#certNext').addEventListener('click',()=>stepCert(1));
 certDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();stepCert(-1)} if(e.key==='ArrowRight'){e.preventDefault();stepCert(1)}});
 certDialog.addEventListener('click',e=>{if(e.target!==certDialog)return;const r=certDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)certDialog.close()});
+
+// A full-screen, dependency-free perspective landscape. Scroll changes the
+// camera position; the pointer moves the horizon and ripples the mesh.
+(() => {
+ const canvas=$('#terrain'),ctx=canvas?.getContext('2d',{alpha:true});if(!ctx)return;
+ let w=0,h=0,dpr=1,raf=0,paused=false,last=0,elapsed=0,dirty=true;
+ let x=.62,y=.55,mx=x,my=y,scroll=0,goalScroll=0;
+ const control=$('#terrainPause'),cols=49,rows=34;
+ const points=Array.from({length:rows},()=>Array.from({length:cols},()=>({x:0,y:0})));
+ let seed=149;
+ function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+ const stars=Array.from({length:100},()=>({x:rand(),y:rand()*.9,r:.5+rand()*1.5,p:rand()*TAU,drift:rand()*.13}));
+ function schedule(){if(!raf&&!document.hidden)raf=requestAnimationFrame(render)}
+ function invalidate(){dirty=true;schedule()}
+ function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);invalidate()}
+ function draw(t){
+   ctx.clearRect(0,0,w,h);
+   const light=html.dataset.theme==='light',motion=!paused&&!reduced,aspect=w/Math.max(1,h);
+   const horizon=h*(.36+Math.sin(scroll*.00035)*.055)+(y-.5)*28;
+   const focal=Math.min(w*.46,h*.72),center=w*.60+(x-.5)*w*.075;
+   const teal=light?'56,101,204':'87,214,255',violet=light?'119,73,184':'165,112,255';
+   const glow=ctx.createRadialGradient(w*.71,horizon,0,w*.71,horizon,Math.max(w,h)*.53);
+   glow.addColorStop(0,light?'rgba(112,156,237,.20)':'rgba(55,95,205,.28)');
+   glow.addColorStop(.43,light?'rgba(157,146,245,.1)':'rgba(77,51,161,.14)');glow.addColorStop(1,'rgba(0,0,0,0)');
+   ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+   // Sparse luminous nodes above the terrain.
+   for(const s of stars){
+     const sx=(s.x*w+(x-.5)*20+scroll*s.drift)%w,sy=(s.y*h+(y-.5)*12+scroll*.012)%h;
+     const pulse=motion?.44+.30*Math.sin(t*.85+s.p):.52;
+     ctx.fillStyle='rgba('+teal+','+(pulse*(s.r>1.6?.85:.5))+')';
+     ctx.beginPath();ctx.arc(sx,sy,s.r,0,TAU);ctx.fill();
+     if(s.r>1.85){ctx.strokeStyle='rgba('+violet+',0.20)';ctx.beginPath();ctx.arc(sx,sy,4.5,0,TAU);ctx.stroke()}
+   }
+   // World-space wave grid. The mesh wraps toward the horizon instead of
+   // being a flat pattern, and changes shape as the visitor scrolls.
+   const travel=scroll*.13;
+   for(let r=0;r<rows;r++){
+     const z=90+r*63,scale=focal/(z+285);
+     for(let c=0;c<cols;c++){
+       const wx=(c-(cols-1)/2)*83*(aspect<.8?.92:1);
+       const phase=z+travel;
+       const hills=66*Math.sin(wx*.006+phase*.005-t*.55)+52*Math.sin(phase*.011-wx*.004+t*.65)+34*Math.cos(wx*.012+phase*.005-t*.33);
+       const px=center+wx*scale,base=horizon+scale*h*.65;
+       const distance=Math.hypot(px-x*w,base-y*h);
+       const ripple=motion?36*Math.sin(distance*.025-t*1.7)*Math.exp(-distance/180):0;
+       const ridge= Math.exp(-Math.pow((wx-360)/610,2))*(92+43*Math.sin(phase*.004+t*.23));
+       points[r][c].x=px;
+       points[r][c].y=base-(hills+ridge+ripple)*scale;
+     }
+   }
+   ctx.lineWidth=.78;
+   for(let r=rows-1;r>=0;r--){
+     const p=points[r],fade=Math.pow(1-r/(rows+4),.65),a=(light?.34:.65)*fade;
+     ctx.strokeStyle='rgba('+teal+','+a+')';ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);for(let c=1;c<cols;c++)ctx.lineTo(p[c].x,p[c].y);ctx.stroke();
+   }
+   const grad=ctx.createLinearGradient(0,horizon-60,0,h);
+     grad.addColorStop(0,'rgba('+violet+',0)');grad.addColorStop(.34,'rgba('+violet+','+(light?.17:.32)+')');grad.addColorStop(1,'rgba('+teal+','+(light?.48:.8)+')');
+   for(let c=0;c<cols;c++){
+     ctx.strokeStyle=grad;ctx.beginPath();ctx.moveTo(points[rows-1][c].x,points[rows-1][c].y);for(let r=rows-2;r>=0;r--)ctx.lineTo(points[r][c].x,points[r][c].y);ctx.stroke();
+   }
+   // Traveling data points along the ridges; capped workload, no assets.
+   for(let i=0;i<28;i++){
+     const r=Math.floor((i*7+elapsed*.00065)%rows),c=(i*13+5)%cols,p=points[r][c],a=1-r/rows;
+     ctx.fillStyle='rgba('+teal+','+(.25+.65*a)+')';ctx.beginPath();ctx.arc(p.x,p.y,1.1+1.65*a,0,TAU);ctx.fill();
+     if(i%5===0){ctx.strokeStyle='rgba('+violet+',.2)';ctx.beginPath();ctx.arc(p.x,p.y,5+2*a,0,TAU);ctx.stroke()}
+   }
+ }
+ function render(now){raf=0;const moving=!paused&&!reduced;const dt=last?Math.min(now-last,45):16;last=now;
+   if(moving){elapsed+=dt;x+=(mx-x)*.075;y+=(my-y)*.075;scroll+=(goalScroll-scroll)*.08;dirty=true}
+   else if(dirty){scroll=goalScroll;x=.62;y=.55}
+   if(dirty){draw(elapsed*.001);dirty=false}if(moving)schedule();
+ }
+ window.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||paused||reduced)return;mx=e.clientX/Math.max(1,w);my=e.clientY/Math.max(1,h)},{passive:true});
+ window.addEventListener('scroll',()=>{goalScroll=scrollY;invalidate()},{passive:true});
+ window.addEventListener('resize',resize,{passive:true});
+ window.addEventListener('appearance',invalidate);
+ window.addEventListener('motionchange',()=>{last=0;invalidate()});
+ document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}else invalidate()});
+ control.addEventListener('click',()=>{paused=!paused;control.textContent=paused?'Resume background':'Pause background';control.setAttribute('aria-pressed',String(paused));last=0;invalidate()});
+ resize();
+})();

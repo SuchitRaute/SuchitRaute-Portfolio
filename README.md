@@ -16,7 +16,7 @@ Import into Vercel with the Other framework preset and the repository root as th
 ## Highlights
 
 - Interactive neural network, skill constellation and project filters
-- Spacious cobalt and ivory design with optional dark mode
+- Cinematic navy and cyan design with optional light mode; cursor- and scroll-responsive animated terrain
 - Four featured projects, ordered Abhang Crane Transport Logistics, PickMyView, TraceMail AI, and IT Helpdesk & Ticket Management
 - Verified education information and seven original certificate images from the previous portfolio
 - GitHub and LinkedIn, keyboard navigation, recruiter snapshot, and reduced-motion support
