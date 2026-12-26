@@ -4,9 +4,9 @@ const $ = (q,root=document)=>root.querySelector(q), $$=(q,root=document)=>[...ro
 const html=document.documentElement;
 const prefMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let reduced=prefMotion.matches;
-try {if(localStorage.getItem('sr-motion')!==null)reduced=localStorage.getItem('sr-motion')==='true';html.dataset.theme=localStorage.getItem('sr-theme')||'dark'} catch {}
+try {if(localStorage.getItem('sr-motion')!==null)reduced=localStorage.getItem('sr-motion')==='true';html.dataset.theme=localStorage.getItem('sr-theme-v2')||'light'} catch {}
 const themeBtn=$('#theme'),themeIcon=$('#themeIcon');
-function setTheme(theme){html.dataset.theme=theme;themeIcon.textContent=theme==='dark'?'☼':'☾';themeBtn.setAttribute('aria-label','Switch to '+(theme==='dark'?'light':'dark')+' theme');try{localStorage.setItem('sr-theme',theme)}catch{};window.dispatchEvent(new CustomEvent('appearance'))}
+function setTheme(theme){html.dataset.theme=theme;themeIcon.textContent=theme==='dark'?'☼':'☾';themeBtn.setAttribute('aria-label','Switch to '+(theme==='dark'?'light':'dark')+' theme');try{localStorage.setItem('sr-theme-v2',theme)}catch{};window.dispatchEvent(new CustomEvent('appearance'))}
 setTheme(html.dataset.theme);
 themeBtn.addEventListener('click',()=>setTheme(html.dataset.theme==='dark'?'light':'dark'));
 let toastTimer;
@@ -34,8 +34,7 @@ search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();$
 search.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$$('#commandItems button').find(x=>!x.hidden);b?.click()}else if(e.key==='ArrowDown'){$$('#commandItems button').find(x=>!x.hidden)?.focus()}});
 $$('#commandItems button').forEach(b=>b.addEventListener('click',()=>{command.close();const t=b.dataset.target;if(t)document.getElementById(t).scrollIntoView({behavior:reduced?'instant':'smooth'});if(b.dataset.action==='snapshot')openSnapshot();if(b.dataset.action==='theme')themeBtn.click()}));
 $('#copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname);toast('Portfolio link copied')}catch{toast('Copy the address from your browser.')}});
-const roles=['Aspiring AI/ML Engineer','Software Engineer in the Making','Building Intelligent Experiences'];
-let roleIdx=0;setInterval(()=>{if(reduced||document.hidden)return;roleIdx=(roleIdx+1)%roles.length;$('#role').textContent=roles[roleIdx]},3800);
+
 
 const TAU=Math.PI*2, golden=Math.PI*(3-Math.sqrt(5));
 function sphere(n,r=1){return Array.from({length:n},(_,i)=>{let y=1-(i/(n-1))*2,rr=Math.sqrt(1-y*y),a=golden*i;return{x:rr*Math.cos(a)*r,y:y*r,z:rr*Math.sin(a)*r}})}
@@ -61,7 +60,7 @@ function makeScene(canvas,draw,pauseButton,initial={rx:-.12,ry:.25}) {
 }
 const nodes=sphere(122);const edges=[];for(let i=0;i<nodes.length;i++){const closest=[];for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],dist=Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);if(dist<.42)closest.push([j,dist])}for(const [j] of closest.sort((a,b)=>a[1]-b[1]).slice(0,4))edges.push([i,j])}
 const heroScene=makeScene($('#neural'),(ctx,w,h,rx,ry,t,animate)=>{
- const light=html.dataset.theme==='light',c=light?'#3c7b64':'#85dac1',a=light?'#698f2c':'#d9f27c',r=Math.min(w,h)*.315,cx=w*.48,cy=h*.46;
+ const light=html.dataset.theme==='light',c=light?'#406ed7':'#8eb0ff',a=light?'#de7750':'#ffc199',r=Math.min(w,h)*.335,cx=w*.37,cy=h*.46;
  const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,r*1.55);glow.addColorStop(0,rgba(c,.16));glow.addColorStop(.5,rgba(c,.06));glow.addColorStop(1,rgba(c,0));ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
  ctx.strokeStyle=rgba(c,.15);ctx.lineWidth=1;for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(cx,cy,r*(1.19+i*.12),r*(1.19+i*.12)*.77,-.48+i*.46,0,TAU);ctx.stroke()}
  const p=nodes.map(n=>project(n,rx,ry,r,cx,cy));
@@ -71,16 +70,32 @@ const heroScene=makeScene($('#neural'),(ctx,w,h,rx,ry,t,animate)=>{
  if(animate){for(let i=0;i<4;i++){const e=edges[(Math.floor(t/420)+i*17)%edges.length],f=(t%420)/420;const u=p[e[0]],v=p[e[1]];ctx.fillStyle=a;ctx.beginPath();ctx.arc(u.x+(v.x-u.x)*f,u.y+(v.y-u.y)*f,2.5,0,TAU);ctx.fill()}}
 },$('#heroPause'));
 const skillSet=[
- ['Python','languages'],['C++','languages'],['Java','languages'],['SQL','languages'],['DSA','fundamentals'],['OOP','fundamentals'],['DBMS','fundamentals'],['Algorithms','fundamentals'],['Next.js','engineering'],['TypeScript','engineering'],['JSP','engineering'],['Servlets','engineering'],['JDBC','engineering'],['GlassFish','engineering'],['Git','engineering'],['Derby','engineering'],['Machine Learning','learning'],['Data Analysis','learning'],['AI Security','learning'],['Cybersecurity','learning'],['3D Web','engineering']];
-const skillColors={languages:'#c9f37a',fundamentals:'#6fc7ef',engineering:'#f4b381',learning:'#bb9df1'};
-const skillColorsLight={languages:'#3a6b2a',fundamentals:'#176387',engineering:'#985124',learning:'#7546a8'};
-const skillNodes=sphere(skillSet.length);let filterSkill='all';
+ ['Python','languages'],['DSA','fundamentals'],['Machine Learning','learning'],['Linux','security'],['Next.js','engineering'],['C++','languages'],['OOP','fundamentals'],['Data Analysis','learning'],['Networking','security'],['React','engineering'],['Java','languages'],['DBMS','fundamentals'],['AI Security','learning'],['TryHackMe','security'],['TypeScript','engineering'],['SQL','languages'],['Algorithms','fundamentals'],['CCST','security'],['PostgreSQL','engineering'],['C','languages'],['Threat Detection','security'],['MongoDB','engineering'],['JavaScript','languages'],['Git','engineering'],['Prisma','engineering'],['Java Web','engineering']];
+const skillColors={languages:'#90aaff',fundamentals:'#c2a2f0',engineering:'#ffb58b',learning:'#8bd9f1',security:'#f6a0b4'};
+const skillColorsLight={languages:'#3259d5',fundamentals:'#7544ac',engineering:'#b65c37',learning:'#00799d',security:'#b43f68'};
+let filterSkill='all';
 const skillScene=makeScene($('#skillOrb'),(ctx,w,h,rx,ry)=>{
- const cx=w/2,cy=h/2,r=Math.min(w*.31,h*.32),light=html.dataset.theme==='light',colors=light?skillColorsLight:skillColors,ring=light?'#609082':'#94d6bd';
- ctx.lineWidth=1;ctx.strokeStyle=rgba(ring,.15);for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(cx,cy,r*1.18,r*.6,rx+i*Math.PI/3,0,TAU);ctx.stroke()}
- const pts=skillNodes.map((p,i)=>({...project(p,rx,ry,r,cx,cy),i})).sort((a,b)=>b.z-a.z);ctx.textAlign='center';ctx.textBaseline='middle';
- for(const p of pts){const [name,cat]=skillSet[p.i],selected=filterSkill==='all'||filterSkill===cat,alpha=selected?Math.max(.35,.88-p.z*.33):.13;const size=Math.max(11,(15-p.z*3)*p.f);ctx.font='600 '+size+'px Arial, sans-serif';const txtW=ctx.measureText(name).width+18,txtH=size+14;ctx.fillStyle=rgba(colors[cat],selected?.13:.04);ctx.strokeStyle=rgba(colors[cat],alpha*.65);ctx.beginPath();ctx.roundRect(p.x-txtW/2,p.y-txtH/2,txtW,txtH,7);ctx.fill();ctx.stroke();ctx.fillStyle=rgba(colors[cat],alpha);ctx.fillText(name,p.x,p.y+.5)}
+ const cx=w/2,cy=h/2,r=Math.min(w*.335,h*.325),light=html.dataset.theme==='light',colors=light?skillColorsLight:skillColors,ring=light?'#567fce':'#8ba9f3',items=filterSkill==='all'?skillSet:skillSet.filter(x=>x[1]===filterSkill),points=sphere(items.length);
+ ctx.lineWidth=1;ctx.strokeStyle=rgba(ring,.19);for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(cx,cy,r*1.23,r*.68,rx+i*Math.PI/3,0,TAU);ctx.stroke()}
+ const pts=points.map((p,i)=>({...project(p,rx,ry,r,cx,cy),i})).sort((a,b)=>b.z-a.z);ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const p of pts){const [name,cat]=items[p.i];if(filterSkill==='all'&&p.z>.33){ctx.fillStyle=rgba(colors[cat],.25);ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,TAU);ctx.fill();continue} const alpha=Math.max(.48,.9-p.z*.3),size=Math.max(12,(15-p.z*2.3)*p.f);ctx.font='650 '+size+'px system-ui, sans-serif';const tw=ctx.measureText(name).width+18,th=size+13;ctx.fillStyle=rgba(colors[cat],.09);ctx.strokeStyle=rgba(colors[cat],alpha*.45);ctx.beginPath();ctx.roundRect(p.x-tw/2,p.y-th/2,tw,th,7);ctx.fill();ctx.stroke();ctx.fillStyle=rgba(colors[cat],alpha);ctx.fillText(name,p.x,p.y+.5)}
 },$('#skillPause'),{rx:-.14,ry:.6});
 $$('.skill-category').forEach(b=>b.addEventListener('click',()=>{filterSkill=b.dataset.skill;$$('.skill-category').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b))});skillScene?.invalidate()}));
 $('#resetOrb').addEventListener('click',()=>skillScene?.reset());
 $('#heroVisual').addEventListener('pointermove',e=>{if(reduced)return;const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty('--mx',(e.clientX-r.left)+'px');e.currentTarget.style.setProperty('--my',(e.clientY-r.top)+'px')});
+
+// Credential gallery: filter, keyboard navigation and viewing original image.
+const certDialog=$('#certificateDialog'),certCards=$$('.cert-card');
+let certIndex=0,certFilter='all',certVisible=certCards.map((_,i)=>i);
+function renderCert(){
+ const item=certCards[certIndex],image=$('img',item),title=$('h3',item).textContent,meta=$('.cert-copy p',item).textContent;
+ $('#certTitle').textContent=title;$('#certMeta').textContent=meta;$('#certFullImage').src=image.getAttribute('src');$('#certFullImage').alt=image.alt;
+ $('#certPosition').textContent=(certVisible.indexOf(certIndex)+1)+' / '+certVisible.length;
+ $('#certPrevious').disabled=certVisible.length<2;$('#certNext').disabled=certVisible.length<2;
+}
+function stepCert(direction){let i=certVisible.indexOf(certIndex);certIndex=certVisible[(i+direction+certVisible.length)%certVisible.length];renderCert()}
+$$('.cert-open').forEach(btn=>btn.addEventListener('click',()=>{certIndex=Number(btn.dataset.cert);renderCert();certDialog.showModal()}));
+$$('.cert-filter').forEach(btn=>btn.addEventListener('click',()=>{certFilter=btn.dataset.certFilter;$$('.cert-filter').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn))});certVisible=[];certCards.forEach((c,i)=>{c.hidden=certFilter!=='all'&&c.dataset.certCategory!==certFilter;if(!c.hidden){c.classList.add('visible');certVisible.push(i)}})}));
+$('#certPrevious').addEventListener('click',()=>stepCert(-1));$('#certNext').addEventListener('click',()=>stepCert(1));
+certDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();stepCert(-1)} if(e.key==='ArrowRight'){e.preventDefault();stepCert(1)}});
+certDialog.addEventListener('click',e=>{if(e.target!==certDialog)return;const r=certDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)certDialog.close()});

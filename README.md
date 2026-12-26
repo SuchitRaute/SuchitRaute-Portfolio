@@ -1,27 +1,24 @@
-# Suchit Raute — Engineering Portfolio
+# Suchit Raute — Portfolio
 
-Interactive, responsive portfolio for Suchit Raute, third-year Computer Science & Business Systems student and aspiring AI/ML engineer.
+A responsive portfolio for Suchit Raute, third-year B.Tech Computer Science & Business Systems student at JSPM's Rajarshi Shahu College of Engineering, Pune. Interests: AI/ML, DSA and Cybersecurity.
 
 ## Run locally
 
-Serve the static site from the repository root:
-
 ```bash
-python -m http.server 8000 
+python -m http.server 8000
 ```
-
 Open http://localhost:8000.
 
-## Deployment
+## Deploy
 
-Import this repository into Vercel. Use the Other framework preset and the repository root as the output directory. No dependencies or build command are required. Set the Vercel project name to suchitraute if available.
+Import into Vercel with the Other framework preset and the repository root as the output directory. No dependencies or build command are needed.
 
-## Contents
+## Highlights
 
-- Interactive Canvas neural field and technical skill constellation
-- Responsive layout, light and dark themes, reduced motion and keyboard support
-- Selected project case studies and project category filters
-- Recruiter snapshot with print/save ability
-- Original user-supplied portrait, generated concept illustration only for the PickMyView showcase
+- Interactive neural network, skill constellation and project filters
+- Spacious cobalt and ivory design with optional dark mode
+- Four featured projects, ordered Abhang Crane Transport Logistics, PickMyView, TraceMail AI, and IT Helpdesk & Ticket Management
+- Verified education information and seven original certificate images from the previous portfolio
+- GitHub and LinkedIn, keyboard navigation, recruiter snapshot, and reduced-motion support
 
-Case-study interface illustrations use sample data, not screenshots of production systems. Details of ongoing work remain intentionally qualified; add a verified résumé, email address, LinkedIn and LeetCode URLs before public recruiter outreach.
+Concept illustrations do not depict actual production systems. Ongoing work is explicitly identified.
