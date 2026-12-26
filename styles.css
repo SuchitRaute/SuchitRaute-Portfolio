@@ -137,3 +137,46 @@ main{position:relative}
 .js .reveal:not(.visible){opacity:.88;transform:translateY(10px)}
 .js .reveal.visible{opacity:1;transform:none}
 @media(max-width:760px){.hero-visual{max-width:100%;overflow:hidden}.hero-visual .hero-photo:hover{transform:rotate(0)}}
+
+/* Unboxed editorial interest line; subtly animated across all three interests. */
+.hero .role-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 11px;max-width:640px;font-size:clamp(19px,1.65vw,23px);font-weight:700;letter-spacing:-.04em;line-height:1.25}
+.hero .role-line span{border:0;padding:0;border-radius:0;box-shadow:none;background:none;display:inline;color:var(--text);font-weight:750;line-height:1.4;white-space:normal}
+.hero .role-line span::before{display:none}
+.hero .role-line .role-sep{font-weight:400;color:var(--subtle);font-size:.85em;opacity:.72}
+.role-line .role-word b{font-weight:500;color:var(--muted)}
+.hero .ai-role{color:#9cf4ff!important}.hero .cyber-role{color:#cbb9ff!important}.hero .dsa-role{color:#ffbad3!important}
+[data-theme=light] .hero .ai-role{color:#016d9d!important}[data-theme=light] .hero .cyber-role{color:#7750c4!important}[data-theme=light] .hero .dsa-role{color:#ab3c71!important}
+@keyframes interestGlow{0%,22%,100%{text-shadow:none}10%{text-shadow:0 0 25px currentColor}}
+.role-word{animation:interestGlow 7.5s ease-in-out infinite}.cyber-role{animation-delay:2.5s}.dsa-role{animation-delay:5s}
+.hero-actions .primary{padding:14px 23px}
+.hero-bottom{z-index:5}
+.background-controls{display:flex;justify-content:flex-end;align-items:center;gap:9px}
+.background-picker{position:relative}
+#backgroundToggle{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:7px 12px;border:1px solid var(--accent2);border-radius:8px;background:color-mix(in srgb,var(--surface) 95%,transparent);font-size:13px;color:var(--text);text-align:left;line-height:1.3;box-shadow:0 5px 26px #0003;min-width:153px}
+#backgroundCurrent{color:var(--accent2);font-size:12px;line-height:1.45}
+.background-options{position:absolute;right:0;bottom:calc(100% + 12px);width:315px;max-width:calc(100vw - 30px);padding:14px;border:1px solid var(--line);background:var(--surface);border-radius:14px;box-shadow:0 20px 70px #0007;z-index:9;color:var(--text)}
+.background-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px}
+.background-head .icon-btn{min-width:28px;min-height:28px;font-size:18px}
+.background-options>p{font-size:13px;color:var(--muted);margin:1px 0 12px}
+.background-list{display:flex;flex-direction:column;gap:7px}
+.background-option{display:grid;grid-template-columns:59px 1fr 17px;align-items:center;gap:10px;width:100%;border:1px solid var(--line);border-radius:9px;padding:7px;background:var(--bg);text-align:left;color:var(--text);line-height:1.35}
+.background-option:hover{border-color:var(--accent2)}
+.background-option[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 16px color-mix(in srgb,var(--accent2) 10%,transparent)}
+.background-option b{font-size:14px;display:block}.background-option small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.bg-check{visibility:hidden;color:var(--accent);font-weight:750}.background-option[aria-pressed=true] .bg-check{visibility:visible}
+.background-swatch{width:59px;height:41px;border-radius:5px;display:block;overflow:hidden;background-color:#0b122d}
+.terrain-swatch{background:repeating-linear-gradient(160deg,transparent 0 5px,#7bb3fc60 6px 7px),repeating-linear-gradient(35deg,transparent 0 7px,#7bb3fc80 8px 9px),linear-gradient(180deg,#13132a,#142c5b)}
+.aurora-swatch{background:radial-gradient(ellipse at 20% 0%,#8738fa,transparent 57%),linear-gradient(140deg,#0e0634 15%,#3032a2 32%,#22d2f1 45%,#a76bfa 53%,#140e3c 75%)}
+.galaxy-swatch{background:radial-gradient(ellipse at 60% 47%,#f0d8fd,#a580ff 7%,#4d4ea0 16%,transparent 50%),radial-gradient(circle at 20% 21%,#bdc4ff 1px,transparent 2px),radial-gradient(circle at 80% 68%,#b9eaff 1px,transparent 2px),#080e21}
+.circuit-swatch{background:repeating-linear-gradient(90deg,transparent 0 8px,#47bfff80 9px 10px,transparent 11px 15px),repeating-linear-gradient(0deg,transparent 0 6px,#bd85ff70 7px 8px,transparent 9px 12px),#0a1837}
+.particle-swatch{background:radial-gradient(circle at 20% 27%,#b8edff 1px,transparent 3px),radial-gradient(circle at 67% 31%,#c6b5ff 2px,transparent 3px),radial-gradient(circle at 31% 77%,#b8edff 1px,transparent 3px),radial-gradient(circle at 89% 67%,#c6b5ff 2px,transparent 3px),linear-gradient(32deg,transparent 49%,#4668bc88 50%,transparent 51%),linear-gradient(153deg,transparent 49%,#4668bc88 50%,transparent 51%),#0d1532}
+:root[data-background=aurora] .ambient-stage{background:radial-gradient(ellipse at 74% 33%,#331b624d,transparent 60%),var(--bg)}
+:root[data-background=galaxy] .ambient-stage{background:radial-gradient(ellipse at 74% 43%,#16193e88,transparent 65%),var(--bg)}
+:root[data-background=circuit] .ambient-stage{background:radial-gradient(ellipse at 73% 45%,#11305166,transparent 65%),var(--bg)}
+:root[data-background=particles] .ambient-stage{background:radial-gradient(ellipse at 71% 50%,#202d5d55,transparent 65%),var(--bg)}
+:root[data-theme=light] .ambient-stage{background:radial-gradient(ellipse at 80% 30%,#d2dbff,transparent 60%),#f8f9ff}
+@media(max-width:760px){.hero .role-line{font-size:clamp(17px,4vw,21px);gap:2px 8px}.hero .role-line .role-sep{font-size:.78em}.background-controls{gap:7px}.hero-bottom{align-items:center}.background-options{width:min(315px,calc(100vw - 32px))}#backgroundToggle{min-width:128px;padding:6px 9px;font-size:12px}#terrainPause{font-size:11px;padding:7px 8px}.scroll-cue{font-size:12px;gap:6px}.hero.shell{padding-bottom:88px}}
+@media(max-width:420px){.hero-bottom{flex-wrap:wrap;justify-content:space-between}.background-controls{gap:6px}#terrainPause{font-size:10px}.scroll-cue{max-width:100px;font-size:11px;line-height:1.25}}
+.background-options{position:fixed;bottom:92px;right:max(18px,calc((100vw - 1240px)/2));max-height:calc(100svh - 180px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:760px){.hero .role-line .role-sep{display:none}.hero .role-line .role-word{white-space:nowrap;margin-right:8px}.background-options{bottom:80px;right:15px;max-height:calc(100svh - 158px)}}
+body > .background-options{z-index:32;isolation:isolate}

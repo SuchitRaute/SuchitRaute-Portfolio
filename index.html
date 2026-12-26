@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Suchit Raute — B.Tech CSBS student at JSPM's RSCOE, Pune. Interested in AI/ML, DSA and cybersecurity. Explore projects, skills and verified credentials.">
 <meta name="theme-color" content="#080e22"><title>Suchit Raute — AI/ML · DSA · Cybersecurity</title>
-<link rel="stylesheet" href="styles.css?v=3"><script defer src="app.js?v=3"></script>
+<link rel="stylesheet" href="styles.css?v=4"><script defer src="app.js?v=4"></script>
 </head>
 <body>
 <div class="ambient-stage" aria-hidden="true"><canvas id="terrain"></canvas><div class="ambient-scrim"></div></div>
@@ -20,13 +20,20 @@
 <div class="avail"><span class="status"></span> Open to internships &amp; opportunities</div>
 <p class="hero-greeting">Hello, I'm</p>
 <h1><span class="first">Suchit</span> <span class="last">Raute<span class="dot">.</span></span></h1>
-<div class="role-line" id="role"><span>AI/ML Enthusiast</span><span>Cybersecurity Enthusiast</span><span>DSA Problem Solver</span></div>
+<div class="role-line" id="role"><span class="role-word ai-role">AI/ML <b>enthusiast</b></span><span class="role-sep" aria-hidden="true">/</span><span class="role-word cyber-role">Cybersecurity <b>explorer</b></span><span class="role-sep" aria-hidden="true">/</span><span class="role-word dsa-role">DSA <b>problem solver</b></span></div>
 <p class="hero-desc">Third-year <strong>B.Tech Computer Science &amp; Business Systems</strong> student at JSPM's Rajarshi Shahu College of Engineering, Pune. I explore intelligent systems, strengthen my cybersecurity skills, and solve problems through data structures and algorithms. I build practical software for real-world challenges.</p>
-<div class="hero-actions"><a class="primary" href="#work">Explore my projects</a><a class="secondary" href="#certificates">See 7 certificates</a><button class="snapshot-link" id="quickview">Recruiter snapshot</button></div>
+<div class="hero-actions"><a class="primary" href="#work">Explore my projects</a></div>
 <div class="social-links"><a href="https://github.com/SuchitRaute" target="_blank" rel="noopener"><span class="social-symbol" aria-hidden="true">GH</span>GitHub</a><a href="https://www.linkedin.com/in/suchit-raute-7a331a339/" target="_blank" rel="noopener"><span class="social-symbol linkedin" aria-hidden="true">in</span>LinkedIn</a></div>
 </div>
 <div class="hero-visual" id="heroVisual"><div class="visual-top"><span>DRAG THE NETWORK TO ROTATE</span></div><canvas id="neural" tabindex="0" aria-label="Interactive neural network illustration. Drag or use arrow keys to rotate."></canvas><div class="hero-photo"><img src="suchit-raute.webp" alt="Suchit Raute outdoors near a river" width="640" height="810"><div class="portrait-caption"><strong>Suchit Raute</strong><span>CSBS · Pune, India</span></div></div><div class="visual-bottom"><button class="small-button" id="heroPause" aria-pressed="false">Pause network</button></div></div>
-<div class="hero-bottom"><a href="#work" class="scroll-cue"><span class="scroll-mouse"><span></span></span> Scroll to explore</a><button id="terrainPause" type="button" aria-pressed="false">Pause background</button></div>
+<div class="hero-bottom"><a href="#work" class="scroll-cue"><span class="scroll-mouse"><span></span></span> Scroll to explore</a><div class="background-controls"><button id="terrainPause" type="button" aria-pressed="false">Pause background</button><div class="background-picker"><button id="backgroundToggle" type="button" aria-expanded="false" aria-controls="backgroundOptions">Choose background <span id="backgroundCurrent">Digital Terrain</span></button>
+<div id="backgroundOptions" class="background-options" hidden><div class="background-head"><strong>Try a background</strong><button id="backgroundClose" class="icon-btn" aria-label="Close background choices">×</button></div><p>Click a style to preview it live.</p><div class="background-list" role="group" aria-label="Background choices">
+<button class="background-option" data-bg="terrain" aria-pressed="true"><span class="background-swatch terrain-swatch"></span><span><b>Digital Terrain</b><small>3D wave mesh</small></span><span class="bg-check">✓</span></button>
+<button class="background-option" data-bg="aurora" aria-pressed="false"><span class="background-swatch aurora-swatch"></span><span><b>Aurora Flow</b><small>Luminous silk-like waves</small></span><span class="bg-check">✓</span></button>
+<button class="background-option" data-bg="galaxy" aria-pressed="false"><span class="background-swatch galaxy-swatch"></span><span><b>Cosmic Spiral</b><small>Orbital star field</small></span><span class="bg-check">✓</span></button>
+<button class="background-option" data-bg="circuit" aria-pressed="false"><span class="background-swatch circuit-swatch"></span><span><b>Cyber Circuit</b><small>Glowing data pathways</small></span><span class="bg-check">✓</span></button>
+<button class="background-option" data-bg="particles" aria-pressed="false"><span class="background-swatch particle-swatch"></span><span><b>Particle Constellation</b><small>Interactive network of stars</small></span><span class="bg-check">✓</span></button>
+</div></div></div></div></div>
 </section>
 <section class="proof shell" aria-label="Professional highlights">
 <div><span class="proof-value">B.Tech <i>CSBS</i></span><span>JSPM's RSCOE · Third year</span></div>
