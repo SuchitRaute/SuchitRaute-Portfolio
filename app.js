@@ -21,7 +21,6 @@ let scrollBusy=false;const sections=$$('main section[id]');function scrollUpdate
 window.addEventListener('scroll',()=>{if(!scrollBusy){scrollBusy=true;requestAnimationFrame(scrollUpdate)}},{passive:true});scrollUpdate();
 if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -25px 0px'});$$('.reveal').forEach(el=>obs.observe(el))}else $$('.reveal').forEach(el=>el.classList.add('visible'));
 $$('.filter').forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;$$('.filter').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn))});$$('.project').forEach(p=>{p.hidden=f!=='all'&&!p.dataset.cat.split(' ').includes(f);if(!p.hidden)p.classList.add('visible')});scrollUpdate()}));
-$$('.details-btn').forEach(btn=>btn.addEventListener('click',()=>{const d=document.getElementById(btn.getAttribute('aria-controls'));const open=d.hidden;d.hidden=!open;btn.setAttribute('aria-expanded',String(open));$('span',btn).textContent=open?'−':'+'}));
 const snapshot=$('#snapshot'),command=$('#command'),search=$('#commandSearch');
 function openSnapshot(){if(command.open)command.close();snapshot.showModal()}
 $('#printProfile').addEventListener('click',()=>window.print());
@@ -311,4 +310,116 @@ certDialog.addEventListener('click',e=>{if(e.target!==certDialog)return;const r=
   new ResizeObserver(resize).observe(canvas);
   resize();
   updateMotion();
+})();
+
+// Each project has a small, local example. These never submit real requests.
+(() => {
+  const reader = $('#work-reader'), cards = $$('.folio');
+  const examples = {
+    abhang: {
+      intro: 'This ongoing industry project focuses on crane transport and logistics. A sample job shows why the lift and the truck need a shared schedule.',
+      steps: [
+        ['Request','A machine needs moving','The example starts with a pickup location, a destination and a time window. The transport team needs all three to plan the move.'],
+        ['Coordinate','Two teams, one time window','The crane crew and the truck need to arrive together. A change to the pickup time affects both teams.'],
+        ['Delivery','Confirm the handover','Once the load arrives, the receiving team confirms the handover. This example illustrates the business context while development continues.']
+      ],
+      path: ['Yard','Pickup','Delivery']
+    },
+    pickmyview: {
+      intro: 'I built a seat comparison prototype with Next.js and TypeScript. It lets visitors explore first-person views and compare preferences before a simulated booking handoff.',
+      steps: [
+        ['Behind pitch','A straight view down the pitch','From the end stand, the two wickets line up. This angle helps a spectator follow the direction of a delivery.'],
+        ['Side stand','Watch the run between wickets','From the side, the wickets appear farther apart. The change in viewing angle makes it easier to follow both batters.'],
+        ['Compare','Same pitch, different sightlines','The end stand lines up with the bowler. The side stand shows the full length of the pitch. PickMyView lets a visitor weigh that trade-off before choosing a seat.']
+      ]
+    },
+    tracemail: {
+      intro: 'For Smart India Hackathon 2026, I worked on explaining email threats from raw messages. Select a clue in this fictional email to see how a reviewer might interpret it.',
+      steps: [
+        ['Sender','Check the sender’s identity','The display name says “Campus IT”, but the address uses a billing domain. That difference deserves a closer look.'],
+        ['Reply-to','Where would a reply go?','The reply address points to a different domain. A reviewer can compare it with the sender before deciding whether to respond.'],
+        ['Wording','Spot the pressure to act','The subject gives the reader ten minutes to act. Urgency is a clue to consider alongside the address mismatch, not proof on its own.']
+      ]
+    },
+    helpdesk: {
+      intro: 'I built a Java application with JSP, Servlets, JDBC, Derby and GlassFish 7. Users submit tickets, technicians handle them, and administrators can search the history and review reports.',
+      steps: [
+        ['Open','Employee reports a problem','An employee opens ticket IT-102 because they cannot connect to the office network. The request enters the support queue.'],
+        ['Assigned','A technician takes ownership','An administrator assigns IT-102 to a technician. The employee can now see that someone is working on the request.'],
+        ['Resolved','Keep a searchable record','The technician restores access and records the resolution. The ticket stays in the history so the team can look it up later.']
+      ],
+      path: ['Open','Assigned','Resolved']
+    }
+  };
+  let current;
+  const stage=$('#work-stage'), choices=$('#work-options');
+  function illustration(id,n) {
+    const data=examples[id];
+    if(id==='tracemail'){
+      const fields=[['From','Campus IT &lt;notice@billing.example&gt;'],['Reply-to','help@accounts.example'],['Subject','Verify in 10 minutes or lose access']];
+      return '<div class="sample">'+fields.map(([label,value],i)=>'<div class="'+(i===n?'selected':'')+'"><b>'+label+'</b>'+value+'</div>').join('')+'</div>';
+    }
+    let art;
+    if(id==='pickmyview'){
+      art='<ellipse cx="250" cy="93" rx="178" ry="77" fill="#153b55" stroke="#586e96" stroke-width="14" stroke-dasharray="2 4"/><ellipse cx="250" cy="93" rx="153" ry="62" fill="#10505d" stroke="#568d9d"/><rect x="241" y="61" width="18" height="63" rx="3" fill="#ffdcad"/><path d="M241 68h18M241 117h18" stroke="#86543a" stroke-width="2"/>';
+      [[250,176,'A'],[432,93,'B']].forEach(([x,y,label],i)=>{
+        art+='<g opacity="'+(n===i||n===2?1:.35)+'" style="color:'+(i?'#ffbe80':'#8ce6ff')+'"><path d="M'+x+' '+y+'L250 68L250 117Z" fill="currentColor" fill-opacity=".3"/><path d="M'+x+' '+y+'L250 93" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/><circle cx="'+x+'" cy="'+y+'" r="15" fill="currentColor"/><text font-size="18" font-weight="700" x="'+x+'" y="'+(y+6)+'" text-anchor="middle" fill="#0e1831">'+label+'</text></g>';
+      });
+    } else {
+      const route=id==='abhang';
+      art='<text x="250" y="38" fill="white" font-size="20" text-anchor="middle">'+(route?'Machine transport':'IT-102 · Network access')+'</text>';
+      art+='<path d="M76 98H424" stroke="#435476" stroke-width="5"/><path d="M76 98h'+(174*n)+'" stroke="var(--tone)" stroke-width="5"/>';
+      data.path.forEach((label,i)=>{
+        art+='<g transform="translate('+(76+174*i)+' 98)"><circle r="23" fill="'+(i<=n?'var(--tone)':'#273756')+'"/><text y="59" font-size="20" font-weight="600" text-anchor="middle" fill="'+(i===n?'var(--tone)':'#c9d4f1')+'">'+label+'</text>';
+        if(i<n) art+='<path d="M-10 0l7 7 14 -14" fill="none" stroke="#12213f" stroke-width="4"/>';
+        if(i===n) art+='<circle r="29" stroke="var(--tone)" fill="none" stroke-width="2"/>'+(route?'<path fill="#182643" d="M-16 -9h19v15h-19ZM5 -5h6l6 7v4H5Z"/><circle cx="-9" cy="8" r="4" fill="#182643"/><circle cx="10" cy="8" r="4" fill="#182643"/>':'<path d="M-9 -11H9V11H-9ZM-5 -4H5M-5 3H3" fill="none" stroke="#151e38" stroke-width="3"/>');
+        art+='</g>';
+      });
+    }
+    return '<svg aria-hidden="true" viewBox="0 0 500 200">'+art+'</svg>';
+  }
+  function showStep(n){
+    const [,title,body]=examples[current.id].steps[n];
+    stage.innerHTML=illustration(current.id,n);
+    $$('#work-options button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===n)));
+    $('#work-result h3').textContent=title;
+    $('#work-result p').textContent=body;
+  }
+  function openCard(card){
+    current=card;
+    const story=examples[card.id];
+    reader.dataset.story=card.id;
+    $('#work-name').textContent=$('h3',card).textContent;
+    $('#work-label').textContent=$('.work-cover span',card).textContent+' · '+$('small',card).textContent;
+    $('#work-summary').textContent=story.intro;
+    choices.replaceChildren();
+    story.steps.forEach(([name],i)=>{
+      const option=document.createElement('button');
+      option.textContent=name;
+      option.addEventListener('click',()=>showStep(i));
+      choices.append(option);
+    });
+    showStep(0);
+    $('#work-permalink').href='#'+card.id;
+    $('#next-work').hidden=cards.filter(c=>!c.hidden).length===1;
+    if(!reader.open)reader.showModal();
+    reader.scrollTop=0;
+    $('.close-dialog',reader).focus({preventScroll:true});
+  }
+  cards.forEach(card=>$('.work-open',card).addEventListener('click',()=>openCard(card)));
+  $('#next-work').addEventListener('click',()=>{
+    const visible=cards.filter(c=>!c.hidden);
+    openCard(visible[(visible.indexOf(current)+1)%visible.length]);
+  });
+  $('#work-permalink').addEventListener('click',()=>reader.close());
+  reader.addEventListener('click',e=>{
+    if(e.target!==reader)return;
+    const box=reader.getBoundingClientRect();
+    if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)reader.close();
+  });
+  function followHash(){
+    const match=cards.find(c=>'#'+c.id===location.hash);
+    if(match?.hidden){$('.work-filters [data-filter=all]').click();match.scrollIntoView()}
+  }
+  window.addEventListener('hashchange',followHash);
 })();
