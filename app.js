@@ -423,3 +423,133 @@ certDialog.addEventListener('click',e=>{if(e.target!==certDialog)return;const r=
   }
   window.addEventListener('hashchange',followHash);
 })();
+
+// The academic results stay in the DOM. Only the illustration needs a canvas.
+(() => {
+  const rows=$$('.academic-step'), orbit=$('.grade-orbit'), canvas=$('#planet');
+  const caption=$('.planet-caption'), pause=$('#galaxyPause');
+  const ctx=canvas.getContext('2d'), spheres=[];
+  const schemes=[
+    [[107,239,255],[45,102,236],[167,110,252]],
+    [[224,195,255],[131,74,235],[98,166,255]],
+    [[255,190,191],[220,65,134],[158,97,246]]
+  ];
+  let index=0,w=0,h=0,visible=false,frame=0,last=0,clock=0,tilt=0,target=0,pulse=0;
+  const moving=()=>!reduced&&pause.getAttribute('aria-pressed')!=='true';
+  function select(i) {
+    if(i===index)return;
+    index=i;
+    rows.forEach((row,n)=>row.setAttribute('aria-pressed',String(n===i)));
+    orbit.dataset.active=i;
+    const row=rows[i], stage=$('.stage-name',row).textContent.split(' · ')[0];
+    $('b',caption).textContent=$('.result b',row).textContent;
+    $('span',caption).textContent=i===0?'CGPA':stage;
+    $('.planet-place span').textContent=row.dataset.place+' · '+stage;
+    if(moving()){
+      pulse=1;
+      caption.animate([{opacity:.35,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
+    }
+    schedule();
+  }
+  rows.forEach((row,i)=>row.addEventListener('click',()=>select(i)));
+  orbit.addEventListener('click',()=>select((index+1)%rows.length));
+  orbit.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch'||!moving())return;
+    target=((e.clientY-orbit.getBoundingClientRect().top)/h-.5)*.32;
+  });
+  orbit.addEventListener('pointerleave',()=>target=0);
+
+  // Render each palette once. Warped bands follow the surface of a sphere.
+  function paintSphere([ice,blue,violet]){
+    const size=512, surface=document.createElement('canvas');
+    surface.width=surface.height=size;
+    const brush=surface.getContext('2d'), pixels=brush.createImageData(size,size);
+    const {sin,cos,pow,sqrt,max}=Math;
+    for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+      const x=(i+.5)*2/size-1,y=(j+.5)*2/size-1,d=x*x+y*y;
+      if(d>=1)continue;
+      const z=sqrt(1-d), v=y*.94+x*.34+z*.21;
+      const warp=v+.026*sin(8*x+sin(12*v))+.01*cos(23*v+8*z+5*x)+.003*sin(55*v+13*x);
+      const gas=.83+.14*sin(31*warp)+.08*sin(112*warp+4*x)+.07*cos(210*warp)+.05*sin(541*warp);
+      const sun=max(0,-.56*x-.83*y-.27*z), bounce=max(0,.78*x+.62*y-.24*z);
+      const rim=pow(1-z,2.9), grain=Math.random()*3;
+      const a=pow(sun,4)*gas+rim*(.45+sun), b=(sun*.85+.29*d)*gas;
+      const c=pow(bounce,3)*gas*.8+rim*.7;
+      const offset=4*(j*size+i);
+      for(let k=0;k<3;k++)pixels.data[offset+k]=[5,12,39][k]+grain+ice[k]*a+blue[k]*b+violet[k]*c;
+      pixels.data[offset+3]=Math.min(255,(1-d)*size*64);
+    }
+    brush.putImageData(pixels,0,0);
+    return surface;
+  }
+  function schedule(){
+    if(ctx&&visible&&!document.hidden&&!frame)frame=requestAnimationFrame(draw);
+  }
+  function draw(now){
+    frame=0;
+    if(!visible||document.hidden||!w||!h)return;
+    const dt=Math.min(50,now-last)/1000;
+    last=now;
+    if(moving()){
+      clock+=dt;
+      tilt+=(target-tilt)*Math.min(1,dt*6);
+      pulse=Math.max(0,pulse-dt*1.7);
+    }else{pulse=tilt=target=0}
+    const light=html.dataset.theme==='light', palette=schemes[index];
+    const [ice,blue,violet]=palette, ink=light?blue:ice;
+    const r=Math.min(w*.257,h*.32), slant=-.315+tilt+Math.sin(clock*.35)*.035-pulse*.12;
+    const color=(rgb,a)=>'rgba('+rgb+','+a+')';
+    ctx.clearRect(0,0,w,h);
+    ctx.save();
+    ctx.translate(w/2,h/2);
+    const glow=ctx.createRadialGradient(0,0,r*.93,0,0,r*1.56);
+    glow.addColorStop(0,color(blue,.72));glow.addColorStop(.24,color(blue,.28));glow.addColorStop(1,color(blue,0));
+    ctx.fillStyle=glow;ctx.fillRect(-w/2,-h/2,w,h);
+    function rings(front){
+      ctx.save();ctx.rotate(slant);
+      const start=front?0:Math.PI, end=start+Math.PI;
+      function arc(distance,ratio,stroke,width){
+        ctx.beginPath();ctx.ellipse(0,0,r*distance,r*distance*ratio,0,start,end);
+        ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke();
+      }
+      arc(1.88,.395,color(ink,.42),.85);
+      arc(1.28,.395,color(ink,.27),.8);
+      for(let k=0;k<34;k++){
+        const t=k/33,alpha=(.12+.37*Math.sin(t*Math.PI))*(.65+.35*Math.cos(k*2.8));
+        arc(1.365+.34*t,.395,color(k<12?violet:k<26?blue:ink,alpha),Math.max(.8,r*.015));
+      }
+      arc(1.745,.395,color(ink,.82),1.25);
+      arc(1.656,.395,color(ice,.82),.8);
+      for(let n=0;n<3;n++){
+        const angle=clock*(.24+.07*n)+[.44,3.4,2.46][n];
+        if((Math.sin(angle)>0)!==front)continue;
+        const distance=r*[1.88,1.745,1.28][n],x=distance*Math.cos(angle),y=distance*.395*Math.sin(angle);
+        const size=Math.max(3,r*(n===0?.046:.026));
+        ctx.shadowBlur=13;ctx.shadowColor=color(blue,1);
+        ctx.beginPath();ctx.arc(x,y,size,0,TAU);ctx.fillStyle=color(n===0?ink:violet,1);ctx.fill();
+        ctx.beginPath();ctx.arc(x-size*.22,y-size*.25,size*.45,0,TAU);ctx.fillStyle='white';ctx.fill();
+        ctx.shadowBlur=0;
+      }
+      ctx.restore();
+    }
+    rings(false);
+    const radius=r*(1-.055*pulse);
+    spheres[index]??=paintSphere(palette);
+    ctx.drawImage(spheres[index],-radius,-radius,2*radius,2*radius);
+    rings(true);
+    ctx.restore();
+    if(moving())schedule();
+  }
+  new ResizeObserver(()=>{
+    w=canvas.clientWidth;h=canvas.clientHeight;
+    const scale=Math.min(2,devicePixelRatio||1);
+    canvas.width=w*scale;canvas.height=h*scale;
+    ctx?.setTransform(scale,0,0,scale,0,0);
+    schedule();
+  }).observe(orbit);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{rootMargin:'100px'}).observe(orbit);
+  document.addEventListener('visibilitychange',schedule);
+  window.addEventListener('appearance',schedule);
+  window.addEventListener('motionchange',schedule);
+  pause.addEventListener('click',schedule);
+})();
