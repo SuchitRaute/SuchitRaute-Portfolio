@@ -424,7 +424,7 @@ certDialog.addEventListener('click',e=>{if(e.target!==certDialog)return;const r=
   window.addEventListener('hashchange',followHash);
 })();
 
-// A star for each school, tracing the route from Bhusawal to Pune.
+// Each star selects the corresponding qualification and score.
 (() => {
   const sky=$('.study-sky'), stars=$$('.milestone',sky), rows=$$('.academic-step');
   const canvas=$('#constellation'), ctx=canvas.getContext('2d'), pause=$('#galaxyPause');
